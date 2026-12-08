@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Home</title>
+  <title>Career Networking Hub for Gonzaga Business Students</title>
+  <meta name="description" content="A career networking hub that helps Gonzaga business students move from discovering professional opportunities to building real relationships.">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -21,24 +22,64 @@
       padding: 1.25rem 2rem;
       border-bottom: 1px solid #e5e5e5;
       background: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
     }
 
+    .brand { font-weight: 700; color: #1f2328; text-decoration: none; }
     nav { display: flex; gap: 1.5rem; }
     nav a { color: #1f2328; text-decoration: none; font-weight: 500; }
-    nav a:hover { color: #0b5cad; }
+    nav a:hover { color: #0b3d91; }
 
-    main {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
+    main { flex: 1; }
+
+    .hero {
       text-align: center;
-      padding: 4rem 2rem;
+      padding: 5rem 2rem 4rem;
+      max-width: 48rem;
+      margin: 0 auto;
     }
 
-    h1 { font-size: 2.5rem; margin-bottom: 1rem; }
-    main p { max-width: 36rem; color: #57606a; font-size: 1.125rem; }
+    .hero h1 { font-size: 2.5rem; line-height: 1.2; margin-bottom: 1rem; }
+    .hero p { color: #57606a; font-size: 1.15rem; }
+
+    section { padding: 3rem 2rem; }
+    section h2 { text-align: center; font-size: 1.75rem; margin-bottom: 0.5rem; }
+    .section-intro { text-align: center; color: #57606a; max-width: 40rem; margin: 0 auto 2.5rem; }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+      gap: 1.5rem;
+      max-width: 60rem;
+      margin: 0 auto;
+    }
+
+    .step {
+      background: #fff;
+      border: 1px solid #e5e5e5;
+      border-radius: 10px;
+      padding: 1.75rem;
+    }
+
+    .step-number {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #0b3d91;
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .step h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+    .step p { color: #57606a; }
+
+    #about { background: #fff; border-top: 1px solid #e5e5e5; }
+    #about p { max-width: 40rem; margin: 0 auto; text-align: center; color: #57606a; }
 
     footer {
       padding: 1.5rem 2rem;
@@ -52,16 +93,46 @@
 </head>
 <body>
   <header>
+    <a class="brand" href="#">Career Networking Hub</a>
     <nav>
-      <a href="#">Home</a>
+      <a href="#how-it-works">How it works</a>
       <a href="#about">About</a>
-      <a href="#contact">Contact</a>
     </nav>
   </header>
 
   <main>
-    <h1>Welcome</h1>
-    <p>This is a simple home page. Replace this text with an introduction.</p>
+    <div class="hero">
+      <h1>From finding opportunities to building relationships</h1>
+      <p>A career networking hub for Gonzaga business students. One dashboard to find professional opportunities, reach out to the right people, and keep those connections going.</p>
+    </div>
+
+    <section id="how-it-works">
+      <h2>How it works</h2>
+      <p class="section-intro">Most students can find opportunities. Turning them into relationships is the hard part. The dashboard walks you through each step.</p>
+
+      <div class="steps">
+        <div class="step">
+          <span class="step-number">Step 1</span>
+          <h3>Discover</h3>
+          <p>Find events, employers, alumni, and openings that match your interests and career goals.</p>
+        </div>
+        <div class="step">
+          <span class="step-number">Step 2</span>
+          <h3>Connect</h3>
+          <p>Reach out with confidence. Prepare for conversations, make introductions, and follow up on time.</p>
+        </div>
+        <div class="step">
+          <span class="step-number">Step 3</span>
+          <h3>Build relationships</h3>
+          <p>Keep track of who you've met and when to check in, so early contacts turn into lasting professional relationships.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2>About</h2>
+      <p>This hub is being built for Gonzaga business students who want a clearer, more organized way to grow their professional network while they're still in school.</p>
+    </section>
   </main>
 
   <footer>Olivia Leamer</footer>
