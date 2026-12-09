@@ -4,12 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Planner · Budget-First Grocery Planner</title>
+  <meta name="theme-color" content="#fbf3e2">
+  <link rel="preload" href="/fonts/rozha-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
   <header class="site-header">
     <div class="inner">
-      <a class="brand" href="/">Budget-First Grocery Planner</a>
+      <a class="brand" href="/">grocery planner</a>
       <nav class="site-nav" aria-label="Main">
         <a href="/">Home</a>
         <a href="/planner.html" aria-current="page">Planner</a>
@@ -19,7 +21,10 @@
   </header>
 
   <main>
-    <h1>Plan this week's groceries</h1>
+    <div class="page-banner banner-fridge">
+      <span class="script">inside the fridge</span>
+      <h1>Plan this week's groceries</h1>
+    </div>
     <p class="note"><strong>Prices are AI estimates, not current store prices. Edit them as you shop.</strong></p>
     <div id="storage-warning" class="error hidden">
       This browser isn't letting the site save data (this often happens in private browsing).
@@ -27,7 +32,7 @@
     </div>
 
     <!-- Step 1: the form -->
-    <section class="card" id="form-section" aria-labelledby="form-heading">
+    <section class="card lined tape" id="form-section" aria-labelledby="form-heading">
       <h2 id="form-heading">This week</h2>
       <p class="muted small" id="prefill-note">Filled in from <a href="/profile.html">My Profile</a>. Changes here only apply to this list.</p>
       <form id="plan-form" novalidate>
