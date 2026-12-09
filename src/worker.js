@@ -44,13 +44,17 @@ async function handleGenerate(request, env) {
   const input = cleanInput(body);
   if (input.error) return json({ error: input.error }, 400);
 
+  // Troubleshooting details are only included when asked for with an x-debug header.
+  const debug = request.headers.get("x-debug") === "1";
+
   try {
-    const list = await generateList(env, input.value);
-    return json(list);
+    const { trace, ...list } = await generateList(env, input.value);
+    return json(debug ? { ...list, trace } : list);
   } catch (err) {
     const status = err instanceof AiError ? err.status : 502;
     const message = err instanceof AiError ? err.message : "Something went wrong making the list. Please try again.";
-    return json({ error: message }, status);
+    const trace = err instanceof AiError ? err.trace : [String((err && err.message) || err).slice(0, 300)];
+    return json(debug ? { error: message, trace } : { error: message }, status);
   }
 }
 
