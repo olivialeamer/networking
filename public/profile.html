@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile · Budget-First Grocery Planner</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="/">Budget-First Grocery Planner</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/">Home</a>
+        <a href="/planner.html">Planner</a>
+        <a href="/profile.html" aria-current="page">My Profile</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1 id="greeting">My Profile</h1>
+    <p class="muted small">Saved only in this browser on this device. No account needed.</p>
+    <div id="storage-warning" class="error hidden">
+      This browser isn't letting the site save data (this often happens in private browsing).
+      You can still use the planner, but nothing will be remembered after you close the page.
+    </div>
+
+    <section class="card" aria-labelledby="defaults-heading">
+      <h2 id="defaults-heading">About me and my defaults</h2>
+      <p class="muted small">These fill in the planner automatically each week. Change them any time.</p>
+      <form id="profile-form" novalidate>
+        <div class="field">
+          <label for="pf-name">Name or nickname <span class="muted small">(optional; stays on this device)</span></label>
+          <input id="pf-name" name="name" type="text" maxlength="40" autocomplete="nickname">
+        </div>
+        <div id="prefs-fields"></div>
+        <div id="profile-error" class="error hidden" role="alert"></div>
+        <button type="submit" class="primary">Save my defaults</button>
+        <span id="profile-saved" class="muted small hidden" role="status">Saved.</span>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="dislikes-heading">
+      <h2 id="dislikes-heading">Foods I don't want</h2>
+      <p class="muted small">The planner will never suggest these.</p>
+      <form id="dislike-form" class="inline-form">
+        <input id="dislike-input" aria-label="Add a food you don't want" type="text" maxlength="60" placeholder="e.g. mushrooms" autocomplete="off">
+        <button type="submit" class="secondary">Add</button>
+      </form>
+      <ul id="dislike-list" class="plain-list" style="margin-top:0.75rem"></ul>
+    </section>
+
+    <section class="card" aria-labelledby="lists-heading">
+      <h2 id="lists-heading">My saved grocery lists</h2>
+      <div id="saved-lists"><p class="muted">No saved lists yet.</p></div>
+    </section>
+
+    <section class="card" aria-labelledby="receipts-heading">
+      <h2 id="receipts-heading">My receipt checks</h2>
+      <div id="receipt-history"><p class="muted">No receipt checks yet.</p></div>
+    </section>
+
+    <section class="card" aria-labelledby="clear-heading">
+      <h2 id="clear-heading">Clear all my data</h2>
+      <p class="muted small">Deletes your profile, dislikes, saved lists and receipt checks from this browser. This can't be undone.</p>
+      <button type="button" id="clear-start" class="danger">Clear all my data</button>
+      <div id="clear-confirm" class="hidden" role="alertdialog" aria-labelledby="clear-confirm-text">
+        <p id="clear-confirm-text" class="error" style="margin-top:0.75rem"><strong>Are you sure?</strong> Everything saved on this device will be deleted.</p>
+        <div class="actions">
+          <button type="button" id="clear-yes" class="danger">Yes, delete everything</button>
+          <button type="button" id="clear-no" class="secondary">Cancel</button>
+        </div>
+      </div>
+    </section>
+
+    <p><a href="/planner.html">← Back to the planner</a></p>
+  </main>
+
+  <footer class="site-footer">Olivia Leamer</footer>
+  <script type="module" src="/js/profile.js"></script>
+</body>
+</html>
