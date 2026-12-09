@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Planner · Budget-First Grocery Planner</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="/">Budget-First Grocery Planner</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/">Home</a>
+        <a href="/planner.html" aria-current="page">Planner</a>
+        <a href="/profile.html">My Profile</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>Plan this week's groceries</h1>
+    <p class="note"><strong>Prices are AI estimates, not current store prices. Edit them as you shop.</strong></p>
+    <div id="storage-warning" class="error hidden">
+      This browser isn't letting the site save data (this often happens in private browsing).
+      You can still make a list, but it won't be remembered after you close the page.
+    </div>
+
+    <!-- Step 1: the form -->
+    <section class="card" id="form-section" aria-labelledby="form-heading">
+      <h2 id="form-heading">This week</h2>
+      <p class="muted small" id="prefill-note">Filled in from <a href="/profile.html">My Profile</a>. Changes here only apply to this list.</p>
+      <form id="plan-form" novalidate>
+        <div id="prefs-fields"></div>
+
+        <div class="field">
+          <span class="label-like"><strong>Foods I don't want</strong></span>
+          <p id="dislike-summary" class="small muted" style="margin:0.25rem 0 0"></p>
+        </div>
+
+        <div id="form-error" class="error hidden" role="alert"></div>
+        <button type="submit" id="generate-btn" class="primary full">Make my grocery list</button>
+      </form>
+    </section>
+
+    <!-- Step 2+: list (built in later stages) -->
+    <section id="list-section" class="hidden" aria-live="polite"></section>
+
+    <div class="actions">
+      <button type="button" id="start-over" class="secondary">Start over</button>
+      <a class="button secondary" href="/profile.html">My Profile</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">Olivia Leamer</footer>
+  <script type="module" src="/js/planner.js"></script>
+</body>
+</html>

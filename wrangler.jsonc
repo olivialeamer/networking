@@ -1,0 +1,27 @@
+{
+  // Cloudflare Workers configuration.
+  // "name" must match the Worker name in the Cloudflare dashboard ("networking").
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "networking",
+  "main": "src/worker.js",
+  "compatibility_date": "2025-11-01",
+
+  // The website files (HTML, CSS, JS) live in /public and are served as-is.
+  // Only requests to /api/* run the Worker code first.
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+
+  // Cloudflare Workers AI. No API key needed: the Worker reaches the AI
+  // through this binding, so there is no secret in the repo or the browser.
+  "ai": {
+    "binding": "AI"
+  },
+
+  "observability": {
+    "enabled": true
+  }
+}
