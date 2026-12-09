@@ -13,10 +13,35 @@ export const DIET_OPTIONS = [
 ];
 
 export const EQUIPMENT_OPTIONS = [
-  { id: "microwave", label: "Microwave only" },
-  { id: "microwave-fridge", label: "Microwave + mini fridge" },
-  { id: "full-kitchen", label: "Full kitchen" },
+  { id: "microwave", label: "Microwave" },
+  { id: "stovetop", label: "Stovetop" },
+  { id: "oven", label: "Oven" },
+  { id: "air-fryer", label: "Air fryer" },
+  { id: "toaster", label: "Toaster or toaster oven" },
+  { id: "rice-cooker", label: "Rice cooker" },
+  { id: "slow-cooker", label: "Slow cooker or Instant Pot" },
+  { id: "blender", label: "Blender" },
+  { id: "kettle", label: "Electric kettle" },
+  { id: "full-fridge", label: "Full-size fridge" },
+  { id: "mini-fridge", label: "Mini fridge" },
+  { id: "freezer", label: "Freezer" },
 ];
+
+// Earlier versions stored one kitchen type; convert it to the matching checkboxes.
+const LEGACY_EQUIPMENT = {
+  microwave: ["microwave"],
+  "microwave-fridge": ["microwave", "mini-fridge"],
+  "full-kitchen": ["microwave", "stovetop", "oven", "full-fridge", "freezer"],
+};
+
+function normalizeEquipment(value) {
+  if (Array.isArray(value)) {
+    const valid = new Set(EQUIPMENT_OPTIONS.map((e) => e.id));
+    return value.filter((v) => valid.has(v));
+  }
+  if (typeof value === "string" && LEGACY_EQUIPMENT[value]) return [...LEGACY_EQUIPMENT[value]];
+  return [...DEFAULT_PROFILE.equipment];
+}
 
 export const STORE_OPTIONS = [
   { id: "", label: "No preference" },
@@ -33,13 +58,14 @@ export const DEFAULT_PROFILE = {
   meals: 14,
   diet: [],
   dietOther: "",
-  equipment: "microwave-fridge",
+  equipment: ["microwave", "mini-fridge"],
+  equipmentOther: "",
   store: "",
 };
 
 function emptyState() {
   return {
-    profile: { ...DEFAULT_PROFILE },
+    profile: { ...DEFAULT_PROFILE, diet: [], equipment: [...DEFAULT_PROFILE.equipment] },
     dislikes: [],
     lists: [], // saved grocery lists
     receipts: [], // receipt-check history
@@ -81,6 +107,7 @@ export function load() {
       lists: Array.isArray(data.lists) ? data.lists : [],
       receipts: Array.isArray(data.receipts) ? data.receipts : [],
     };
+    cache.profile.equipment = normalizeEquipment(cache.profile.equipment);
   } else {
     cache = base;
   }
@@ -104,11 +131,14 @@ export function uid() {
 // ---- Profile -------------------------------------------------------------
 
 export function getProfile() {
-  return { ...load().profile };
+  const p = load().profile;
+  return { ...p, diet: [...p.diet], equipment: [...p.equipment] };
 }
 
 export function setProfile(profile) {
-  load().profile = { ...DEFAULT_PROFILE, ...profile };
+  const merged = { ...DEFAULT_PROFILE, ...profile };
+  merged.equipment = normalizeEquipment(merged.equipment);
+  load().profile = merged;
   return save();
 }
 
