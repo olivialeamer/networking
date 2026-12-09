@@ -4,12 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>My Profile · Budget-First Grocery Planner</title>
+  <meta name="theme-color" content="#fbf3e2">
+  <link rel="preload" href="/fonts/rozha-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/style.css">
 </head>
-<body>
+<body class="freezer-page">
   <header class="site-header">
     <div class="inner">
-      <a class="brand" href="/">Budget-First Grocery Planner</a>
+      <a class="brand" href="/">grocery planner</a>
       <nav class="site-nav" aria-label="Main">
         <a href="/">Home</a>
         <a href="/planner.html">Planner</a>
@@ -19,8 +21,11 @@
   </header>
 
   <main>
-    <h1 id="greeting">My Profile</h1>
-    <p class="muted small">Saved only in this browser on this device. No account needed.</p>
+    <div class="page-banner banner-freezer">
+      <span class="script">in the freezer</span>
+      <h1 id="greeting">My Profile</h1>
+      <p class="muted small" style="margin:0.3rem 0 0">Saved only in this browser on this device. No account needed.</p>
+    </div>
     <div id="storage-warning" class="error hidden">
       This browser isn't letting the site save data (this often happens in private browsing).
       You can still use the planner, but nothing will be remembered after you close the page.
@@ -74,7 +79,7 @@
       </div>
     </section>
 
-    <p><a href="/planner.html">← Back to the planner</a></p>
+    <div class="actions"><a class="button secondary" href="/planner.html">← Back to the planner</a><a class="button secondary" href="/">Back to the kitchen</a></div>
   </main>
 
   <footer class="site-footer">Olivia Leamer</footer>
