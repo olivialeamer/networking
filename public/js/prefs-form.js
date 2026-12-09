@@ -37,12 +37,17 @@ export function renderPrefsFields(container, prefs, { includeStore = true } = {}
     </fieldset>
 
     <fieldset>
-      <legend>Kitchen equipment</legend>
-      <div class="radios">
+      <legend>Kitchen equipment <span class="muted small">(check everything you can use)</span></legend>
+      <div class="checks">
         ${EQUIPMENT_OPTIONS.map(
-          (e) => `<label class="check"><input type="radio" name="equipment" value="${e.id}" ${prefs.equipment === e.id ? "checked" : ""} required> ${e.label}</label>`
+          (e) => `<label class="check"><input type="checkbox" name="equipment" value="${e.id}" ${prefs.equipment.includes(e.id) ? "checked" : ""}> ${e.label}</label>`
         ).join("")}
       </div>
+      <div class="field" style="margin-top:0.75rem">
+        <label for="pf-equipment-other">Other equipment <span class="muted small">(optional)</span></label>
+        <input id="pf-equipment-other" name="equipmentOther" type="text" maxlength="120" placeholder="e.g. grill, waffle maker, shared dorm kitchen" value="${esc(prefs.equipmentOther)}">
+      </div>
+      <p class="muted small" style="margin:0.5rem 0 0">Nothing checked? The planner will stick to no-cook foods.</p>
     </fieldset>
 
     ${
@@ -72,7 +77,8 @@ export function readPrefsFields(form, fallback) {
     meals: Math.round(num(fd.get("meals"))),
     diet: fd.getAll("diet").map(String),
     dietOther: String(fd.get("dietOther") || "").trim().slice(0, 120),
-    equipment: String(fd.get("equipment") || fallback.equipment),
+    equipment: fd.getAll("equipment").map(String),
+    equipmentOther: String(fd.get("equipmentOther") || "").trim().slice(0, 120),
     store: fd.has("store") ? String(fd.get("store") || "") : fallback.store,
   };
 }
@@ -81,7 +87,6 @@ export function validatePrefs(prefs) {
   if (!(prefs.budget >= 1 && prefs.budget <= 1000)) return "Enter a weekly budget between $1 and $1,000.";
   if (!(prefs.people >= 1 && prefs.people <= 10)) return "Enter between 1 and 10 people.";
   if (!(prefs.meals >= 1 && prefs.meals <= 35)) return "Enter between 1 and 35 meals per week.";
-  if (!prefs.equipment) return "Choose your kitchen equipment.";
   return "";
 }
 

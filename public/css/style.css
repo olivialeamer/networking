@@ -154,8 +154,6 @@ input:focus, select:focus, textarea:focus, button:focus-visible, a:focus-visible
   margin: 0;
 }
 .check input { width: 1.1rem; height: 1.1rem; margin: 0; }
-.radios { display: grid; gap: 0.4rem; }
-.radios .check { border-radius: 8px; }
 
 /* ---- Buttons ---- */
 button, .button {
