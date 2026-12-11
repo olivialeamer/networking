@@ -44,3 +44,34 @@ export function money(n) {
   const sign = v < 0 ? "-" : "";
   return `${sign}$${Math.abs(v).toFixed(2)}`;
 }
+
+// Total of items marked "got it" (in the cart).
+export function cartTotal(items) {
+  return items.filter((i) => i.got).reduce((sum, i) => sum + cents(i.price), 0) / 100;
+}
+
+// The AI's original estimate for the list, before any edits.
+export function estimateTotal(items) {
+  return items.reduce((sum, i) => sum + cents(i.estPrice), 0) / 100;
+}
+
+// Receipt check: how far the real receipt was from the estimate.
+// Returns { diff, pct } where diff = actual - estimate (positive = spent more).
+export function receiptDiff(estimate, actual) {
+  const diff = (cents(actual) - cents(estimate)) / 100;
+  const pct = cents(estimate) > 0 ? Math.round((diff / estimate) * 1000) / 10 : null;
+  return { diff, pct };
+}
+
+// When quantity changes, keep the same price per unit and servings per unit.
+export function rescale(item, newQty) {
+  const oldQty = Number(item.quantity) > 0 ? Number(item.quantity) : 1;
+  const ratio = newQty / oldQty;
+  return {
+    ...item,
+    quantity: newQty,
+    price: Math.round(cents(item.price) * ratio) / 100,
+    estPrice: Math.round(cents(item.estPrice) * ratio) / 100,
+    servings: Math.round((Number(item.servings) || 0) * ratio * 10) / 10,
+  };
+}
