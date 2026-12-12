@@ -1,10 +1,11 @@
 import * as store from "./storage.js";
 import { renderPrefsFields, readPrefsFields, validatePrefs, esc } from "./prefs-form.js";
-import { filterItems } from "./food-filter.js";
+import { filterItems, makeMatcher } from "./food-filter.js";
 import * as B from "./budget.js";
 
 const $ = (id) => document.getElementById(id);
-const CATEGORY_ORDER = ["Produce", "Protein", "Dairy & eggs", "Grains & bread", "Pantry", "Frozen", "Snacks", "Drinks", "Other"];
+const ADDED = "Added while shopping";
+const CATEGORY_ORDER = ["Produce", "Protein", "Dairy & eggs", "Grains & bread", "Pantry", "Frozen", "Snacks", "Drinks", "Other", ADDED];
 
 if (!store.storageAvailable()) $("storage-warning").classList.remove("hidden");
 
@@ -12,7 +13,15 @@ if (!store.storageAvailable()) $("storage-warning").classList.remove("hidden");
 
 function renderForm(prefs) {
   renderPrefsFields($("prefs-fields"), prefs, { includeStore: true });
+  $("wants-input").value = (prefs.wants || []).join(", ");
   renderDislikeSummary();
+}
+
+// "oat milk, apples;peanut butter" -> ["oat milk", "apples", "peanut butter"], no repeats
+function readWants() {
+  const seen = new Set();
+  return $("wants-input").value.split(/[,;\n]/).map((w) => w.trim().replace(/\s+/g, " ").slice(0, 60))
+    .filter((w) => w && !seen.has(w.toLowerCase()) && seen.add(w.toLowerCase())).slice(0, 20);
 }
 
 function renderDislikeSummary() {
@@ -48,7 +57,10 @@ $("plan-form").addEventListener("submit", async (e) => {
   showFormError(problem);
   if (problem) return;
 
-  const dislikes = store.getDislikes();
+  prefs.wants = readWants();
+  // A food you ask for wins over a "don't want" that matches it.
+  const wanted = makeMatcher(prefs.wants);
+  const dislikes = store.getDislikes().filter((d) => !wanted(d) && !makeMatcher([d])(prefs.wants.join(" | ")));
   setLoading(true);
   inFlight = new AbortController();
   const timer = setTimeout(() => inFlight && inFlight.abort(), 60_000);
@@ -104,6 +116,13 @@ function buildList(data, prefs, dislikes) {
       got: false,
     }));
   const { items: kept, removed } = filterItems(items, { dislikes, diet: prefs.diet });
+  // Foods you asked for: mark them, and add any the AI left out (price to fill in).
+  for (const want of prefs.wants || []) {
+    const isIt = makeMatcher([want]);
+    const found = kept.filter((i) => isIt(i.name));
+    if (found.length) found.forEach((i) => (i.wanted = true));
+    else kept.push({ id: store.uid(), name: want, category: "Other", quantity: 1, unit: "item", estPrice: 0, price: 0, servings: 0, got: false, wanted: true, noPrice: true });
+  }
   if (!kept.length) return null;
   const date = new Date();
   return {
@@ -137,7 +156,7 @@ function itemRow(i) {
         <input type="checkbox" data-field="got" ${i.got ? "checked" : ""} aria-label="Got ${esc(i.name)}">
       </label>
       <div class="item-main">
-        <span class="item-name">${esc(i.name)}</span>
+        <span class="item-name">${esc(i.name)}</span>${i.wanted ? ` <span class="tag tag-want">you asked</span>` : ""}${i.added ? ` <span class="tag tag-added">added</span>` : ""}${i.noPrice ? ` <span class="tag tag-price">add a price</span>` : ""}
         <span class="item-meta muted small">${esc(i.unit)}${i.servings ? ` · ${i.servings} servings` : ""}${ps !== null ? ` · <span data-show="ps">${B.money(ps)}</span>/serving` : ""}</span>
         <div class="item-edit">
           <label class="mini-field">Qty
@@ -146,7 +165,7 @@ function itemRow(i) {
           <label class="mini-field price-field">$
             <input type="number" inputmode="decimal" min="0" max="999" step="0.01" data-field="price" value="${(Number(i.price) || 0).toFixed(2)}" aria-label="Price for ${esc(i.name)}">
           </label>
-          ${i.price !== i.estPrice ? "" : `<span class="est-tag small">est.</span>`}
+          ${i.added || i.noPrice || i.price !== i.estPrice ? "" : `<span class="est-tag small">est.</span>`}
           <button type="button" class="dislike-btn" data-action="dislike" title="Remove it and save it to Foods I don't want, so future lists skip it">Don't suggest again</button>
         </div>
       </div>
@@ -214,6 +233,29 @@ export function renderList() {
       ${list.items.length ? "" : `<p class="card muted">This list is empty. Tap "Start over" to make a new one.</p>`}
     </div>
 
+    <div class="card add-card" id="add-card">
+      <h3 style="margin-top:0">Add something while you shop</h3>
+      <p class="small muted" style="margin-top:-0.2rem">Grabbed something that wasn't on the list? Add it with the shelf price. It goes in your cart and counts toward your budget.</p>
+      <form id="add-form" novalidate>
+        <div class="add-row">
+          <div class="field">
+            <label for="add-name">Item</label>
+            <input id="add-name" type="text" maxlength="80" placeholder="e.g. hummus" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="add-qty">Qty</label>
+            <input id="add-qty" type="number" inputmode="decimal" min="0.1" max="999" step="any" value="1">
+          </div>
+          <div class="field">
+            <label for="add-price">Price for all ($)</label>
+            <input id="add-price" type="number" inputmode="decimal" min="0" max="999" step="0.01" placeholder="0.00">
+          </div>
+        </div>
+        <div id="add-error" class="error hidden" role="alert"></div>
+        <button type="submit" class="primary">Add to my list</button>
+      </form>
+    </div>
+
     ${
       list.mealPlan && list.mealPlan.length
         ? `<div class="card recipe-card">
@@ -266,6 +308,7 @@ export function renderList() {
     </div>
   `;
   updateTotals();
+  wasOver = B.remaining(list.prefs.budget, list.items) < 0;
   wireList();
 }
 
@@ -289,6 +332,7 @@ function updateTotals() {
       <div class="progress ${over ? "over" : "under"}" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="Budget used">
         <span style="width:${pct}%"></span>
       </div>
+      ${over ? `<div class="over-banner" role="status"><span class="over-icon" aria-hidden="true">!</span><div><strong>You're ${B.money(-left)} over budget.</strong><br><span class="small">Remove something, lower a quantity, or swap in a cheaper option.</span></div></div>` : ""}
       <p class="totals">
         <strong>${B.money(total)}</strong> of ${B.money(budget)} ·
         <strong class="${over ? "over-text" : "ok-text"}">${over ? `${B.money(-left)} over budget` : `${B.money(left)} left`}</strong><br>
@@ -301,7 +345,7 @@ function updateTotals() {
   bar.innerHTML = `
     <div class="inner">
       <div class="progress ${over ? "over" : "under"}" aria-hidden="true"><span style="width:${pct}%"></span></div>
-      <div class="bar-text"><strong>${B.money(total)}</strong> / ${B.money(budget)} <span class="${over ? "over-text" : "ok-text"}">${over ? `${B.money(-left)} over` : `${B.money(left)} left`}</span> <span class="muted small">· cart ${gotCount}/${items.length}</span></div>
+      <div class="bar-text">${over ? `<span class="over-flag">Over budget</span> ` : ""}<strong>${B.money(total)}</strong> / ${B.money(budget)} <span class="${over ? "over-amt" : "ok-text"}">${over ? `${B.money(-left)} over` : `${B.money(left)} left`}</span> <span class="small bar-cart">· cart ${gotCount}/${items.length} (${B.money(cart)})</span></div>
     </div>`;
 
   // per-serving per item
@@ -313,9 +357,32 @@ function updateTotals() {
   }
 }
 
+// ---- Over-budget alert ---------------------------------------------------------------
+// Pops up when a change (a price, a quantity, or something added while shopping)
+// takes the list over budget, and again for each addition while it stays over.
+
+let wasOver = null;
+
+function overBudgetAlert(force = false) {
+  const list = store.getCurrent();
+  if (!list) return;
+  const left = B.remaining(list.prefs.budget, list.items);
+  const over = left < 0;
+  const crossed = over && wasOver === false;
+  wasOver = over;
+  if (!over || !(crossed || force)) return;
+  const box = $("over-alert");
+  box.querySelector(".msg").innerHTML = `<strong>Over budget.</strong> Your list is now ${B.money(B.listTotal(list.items))}, which is <strong>${B.money(-left)} over</strong> your ${B.money(list.prefs.budget)} budget. Remove something or swap in a cheaper option to get back under.`;
+  box.classList.remove("hidden");
+  if (navigator.vibrate) navigator.vibrate(120);
+  clearTimeout(overBudgetAlert.t);
+  overBudgetAlert.t = setTimeout(() => box.classList.add("hidden"), 9000);
+}
+
 function saveCurrent(list) {
   store.setCurrent(list);
   updateTotals();
+  overBudgetAlert();
 }
 
 function wireList() {
@@ -352,8 +419,8 @@ function wireList() {
       }
       item.price = Math.round(p * 100) / 100;
       input.value = item.price.toFixed(2);
-      const tag = row.querySelector(".est-tag");
-      if (tag) tag.remove();
+      delete item.noPrice;
+      row.querySelectorAll(".est-tag, .tag-price").forEach((t) => t.remove());
     }
     saveCurrent(list);
   });
@@ -412,8 +479,37 @@ function wireList() {
     });
   }
 
+  $("add-form").addEventListener("submit", addWhileShopping);
   $("copy-list").addEventListener("click", copyList);
   $("receipt-form").addEventListener("submit", submitReceipt);
+}
+
+function addWhileShopping(e) {
+  e.preventDefault();
+  const name = $("add-name").value.trim().replace(/\s+/g, " ").slice(0, 80);
+  const qty = Number($("add-qty").value || 1);
+  const priceText = $("add-price").value.trim();
+  const price = Number(priceText);
+  const err = $("add-error");
+  let problem = "";
+  if (!name) problem = "Type what you're adding, like \"hummus\".";
+  else if (!(qty > 0 && qty <= 999)) problem = "Enter a quantity, like 1 or 2.";
+  else if (priceText === "" || !(price >= 0 && price <= 999)) problem = "Enter the price for all of them, like 3.49.";
+  err.textContent = problem;
+  err.classList.toggle("hidden", !problem);
+  if (problem) return;
+
+  const list = store.getCurrent();
+  const p = Math.round(price * 100) / 100;
+  list.items.push({ id: store.uid(), name, category: ADDED, quantity: Math.round(qty * 100) / 100, unit: "item", estPrice: p, price: p, servings: 0, got: true, added: true });
+  store.setCurrent(list);
+  renderList();
+  wasOver = wasOver ?? false;
+  overBudgetAlert(true);
+  const left = B.remaining(list.prefs.budget, list.items);
+  flash(`Added ${name} (${B.money(p)}). ${left < 0 ? `You're ${B.money(-left)} over budget.` : `${B.money(left)} left in your budget.`}`);
+  document.querySelector(".tag-added") && $("add-card").scrollIntoView({ block: "nearest" });
+  $("add-name").focus();
 }
 
 function flash(msg) {
