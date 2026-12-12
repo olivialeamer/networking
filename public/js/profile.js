@@ -269,3 +269,15 @@ function renderAll() {
 }
 
 renderAll();
+
+// ---- Start shopping / start the list ------------------------------------------
+// If a list is in progress, the button picks it up; otherwise it starts a new one.
+{
+  const current = store.getCurrent();
+  if (current && Array.isArray(current.items) && current.items.length) {
+    const left = current.items.filter((i) => !i.got).length;
+    document.getElementById("go-btn").textContent = "Start shopping →";
+    document.getElementById("go-btn").href = "/planner.html#list";
+    document.getElementById("go-text").textContent = `"${current.name}" is ready: ${left} of ${current.items.length} item${current.items.length > 1 ? "s" : ""} still to get.`;
+  }
+}

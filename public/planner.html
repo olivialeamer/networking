@@ -45,6 +45,12 @@
         <div id="prefs-fields"></div>
 
         <div class="field">
+          <label for="wants-input">Foods I want to buy <span class="muted small">(optional)</span></label>
+          <input id="wants-input" type="text" maxlength="400" placeholder="e.g. oat milk, apples, peanut butter" aria-describedby="wants-help">
+          <p id="wants-help" class="small muted" style="margin:0.3rem 0 0">Separate foods with commas. They're always put on the list and counted in the budget.</p>
+        </div>
+
+        <div class="field">
           <span class="label-like"><strong>Foods I don't want</strong></span>
           <p id="dislike-summary" class="small muted" style="margin:0.25rem 0 0"></p>
         </div>
@@ -63,8 +69,14 @@
     </div>
   </main>
 
+  <div id="over-alert" class="over-alert hidden" role="alert">
+    <span class="over-icon" aria-hidden="true">!</span>
+    <p class="msg"></p>
+    <button type="button" class="over-close" aria-label="Close this alert" onclick="this.parentElement.classList.add('hidden')">✕</button>
+  </div>
   <div id="budget-bar" class="budget-bar hidden" aria-live="polite"></div>
   <footer class="site-footer">Olivia Leamer</footer>
   <script type="module" src="/js/planner.js"></script>
+  <script src="/js/to-top.js" defer></script>
 </body>
 </html>

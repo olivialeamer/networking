@@ -89,10 +89,17 @@
       </div>
     </section>
 
-    <div class="actions"><a class="button secondary" href="/planner.html">← Back to the planner</a><a class="button secondary" href="/">Back to the kitchen</a></div>
+    <!-- Ready to go: continue the list in progress, or start a new one -->
+    <section class="card go-card" aria-labelledby="go-heading">
+      <h2 id="go-heading">Ready to shop?</h2>
+      <p class="muted" id="go-text">Your defaults above fill in the planner. Make a list that fits your budget.</p>
+      <a class="button primary full go-btn" id="go-btn" href="/planner.html">Start my grocery list →</a>
+    </section>
+    <div class="actions"><a class="button secondary" href="/">← Back to the kitchen</a></div>
   </main>
 
   <footer class="site-footer">Olivia Leamer</footer>
   <script type="module" src="/js/profile.js"></script>
+  <script src="/js/to-top.js" defer></script>
 </body>
 </html>

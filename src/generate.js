@@ -100,6 +100,7 @@ export function cleanInput(body) {
       equipmentOther: text(body.equipmentOther, 120),
       store: STORES.includes(body.store) ? body.store : "",
       dislikes: (Array.isArray(body.dislikes) ? body.dislikes : []).map((d) => text(d, 60)).filter(Boolean).slice(0, 50),
+      wants: (Array.isArray(body.wants) ? body.wants : []).map((d) => text(d, 60)).filter(Boolean).slice(0, 20),
     },
   };
 }
@@ -158,6 +159,9 @@ export function buildMessages(p) {
   ];
   if (p.diet.length || p.dietOther) {
     system.push(`- Dietary needs (strict): ${[...p.diet, p.dietOther].filter(Boolean).join(", ")}.`);
+  }
+  if (p.wants.length) {
+    system.push(`- They already know they want these foods: ${p.wants.join(", ")}. Include EVERY one of them as its own item, with a realistic price, and plan the rest of the list and the meals around them. They count toward the budget.`);
   }
   if (p.dislikes.length) {
     system.push(`- NEVER include these foods, in items or meals: ${p.dislikes.join(", ")}.`);
