@@ -10,7 +10,7 @@
   <link rel="preload" href="/fonts/caveat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/style.css">
 </head>
-<body>
+<body class="home">
   <svg class="fx" aria-hidden="true" focusable="false"><filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
   <header class="site-header">
     <div class="inner">
@@ -24,19 +24,20 @@
   </header>
 
   <main>
-    <div class="home-title">
-      <div class="cafe-sign">
-        <span class="stars" aria-hidden="true">★ ★ ★ ★ ★</span>
-        <h1>budget-first<br>grocery planner</h1>
-        <span class="script">from my kitchen</span>
-        <span class="kicker">BMIS 235 · Final Project</span>
-      </div>
-    </div>
+    <!-- THE PRESENTATION SLIDE: name, problem (Olivia's own words), solution + takeaways cards, the fridge -->
+    <section class="hero" id="kitchen" aria-labelledby="name-heading">
+      <div class="hero-grid">
+        <div class="hero-left">
+          <div class="cafe-sign name-sign">
+            <span class="script">budget-first grocery planner</span>
+            <h1 id="name-heading">Olivia Leamer</h1>
+            <span class="kicker">BMIS 235 · Final Project</span>
+          </div>
 
-    <!-- 1. THE PROBLEM: three lines, written by Olivia, word for word. -->
-    <section class="card lined tape tilt-l" id="problem" aria-labelledby="problem-heading">
-      <h2 id="problem-heading">The problem</h2>
-      <dl class="three-lines">
+          <!-- 1. THE PROBLEM: three lines, written by Olivia, word for word. -->
+          <section class="card lined tape" id="problem" aria-labelledby="problem-heading">
+            <h2 id="problem-heading">The problem</h2>
+            <dl class="three-lines">
         <dt>The problem:</dt>
         <dd class="placeholder">[WRITE THIS MYSELF] What's slow, broken or missing, and for whom?</dd>
         <dt>How I found it:</dt>
@@ -44,40 +45,41 @@
         <dt>What "fixed" looks like:</dt>
         <dd class="placeholder">[WRITE THIS MYSELF] How I'd know my solution worked.</dd>
       </dl>
-      <span class="mag mag-tomato" style="right:10px;bottom:-12px" aria-hidden="true"></span>
-    </section>
+            <span class="mag mag-tomato" style="right:10px;bottom:-12px" aria-hidden="true"></span>
+          </section>
 
-    <!-- 2. THE SOLUTION: the kitchen. Fridge = planner, freezer = My Profile. -->
-    <section id="solution" aria-labelledby="solution-heading">
-      <div class="section-heading">
-        <h2 id="solution-heading">My solution</h2>
-      </div>
-      <div class="card tilt-r">
-        <span class="mag mag-lemon" style="left:-8px;top:-14px" aria-hidden="true"></span>
-        <p class="placeholder" style="margin:0">[WRITE THIS MYSELF] What I built and why it should fix the problem.</p>
-      </div>
-
-      <div class="kitchen-scene" id="kitchen">
-        <div class="tiles" aria-hidden="true"></div>
-        <div class="shelf-wrap" aria-hidden="true">
-          <div class="shelf">
-            <img src="/img/bowls.svg" alt="" width="50" height="45">
-            <img src="/img/mugs.svg" alt="" width="56" height="43">
-            <img src="/img/plate.svg" alt="" width="46" height="46" style="transform:rotate(-6deg);margin-bottom:-2px">
-            <img src="/img/bowls2.svg" alt="" width="46" height="41">
-            <img src="/img/jug.svg" alt="" width="30" height="40">
-            <img class="plant" src="/img/plant.svg" alt="" width="58" height="139">
+          <!-- 2. THE SOLUTION, and the takeaways slide -->
+          <div class="hub-cards">
+            <a class="hub-card" href="/planner.html" data-opens="fridge">
+              <small>Card 1</small>
+              <strong>The solution →</strong>
+              <span>Open the fridge and make a grocery list that fits a budget.</span>
+            </a>
+            <a class="hub-card alt" href="/takeaways.html">
+              <small>Card 2</small>
+              <strong>Takeaways →</strong>
+              <span>What I learned, and what was hardest.</span>
+            </a>
           </div>
-          <div class="plank"></div>
+          <p class="door-hint">Or tap the <strong>fridge</strong> for the planner, and the <strong>freezer</strong> for My Profile.</p>
         </div>
 
-        <div class="room">
-          <div class="side left" aria-hidden="true">
-            <img class="hang" src="/img/utensils.svg" alt="" width="34" height="64">
-            <img class="on-floor" src="/img/floor-plant.svg" alt="" width="50" height="62">
-          </div>
-
-          <div class="fridge">
+        <div class="hero-right">
+          <div class="fridge-corner">
+            <div class="shelf-wrap" aria-hidden="true">
+              <div class="shelf">
+                <img src="/img/bowls.svg" alt="" width="50" height="45">
+                <img src="/img/mugs.svg" alt="" width="56" height="43">
+                <img src="/img/plate.svg" alt="" width="46" height="46" style="transform:rotate(-6deg);margin-bottom:-2px">
+                <img src="/img/bowls2.svg" alt="" width="46" height="41">
+                <img src="/img/jug.svg" alt="" width="30" height="40">
+                <img class="plant" src="/img/plant.svg" alt="" width="58" height="139">
+              </div>
+              <div class="plank"></div>
+            </div>
+            <div class="room">
+              <img class="on-floor" src="/img/floor-plant.svg" alt="" width="56" height="70" aria-hidden="true">
+              <div class="fridge">
             <!-- FREEZER = My Profile -->
             <div class="compartment freezer">
               <div class="inside frosty" aria-hidden="true">
@@ -122,19 +124,17 @@
               </a>
             </div>
           </div>
-
-          <div class="side right" aria-hidden="true">
-            <img class="hang" src="/img/mug-hang.svg" alt="" width="32" height="41">
-            <img class="on-floor" src="/img/fruit-bowl.svg" alt="" width="48" height="39">
+              <span class="spacer" aria-hidden="true"></span>
+            </div>
           </div>
         </div>
-        <div class="floor" aria-hidden="true"></div>
       </div>
-      <p class="door-hint muted small">Tap the <strong>fridge</strong> to make a grocery list, or the <strong>freezer</strong> for My Profile.</p>
+      <div class="floor" aria-hidden="true"></div>
     </section>
 
+    <div class="below">
     <!-- 3. DID IT WORK? -->
-    <section id="did-it-work" aria-labelledby="work-heading" style="margin-top:2rem">
+    <section id="did-it-work" aria-labelledby="work-heading">
       <div class="section-heading">
         <h2 id="work-heading">Did it work?</h2>
       </div>
@@ -162,6 +162,7 @@
         </div>
       </div>
     </section>
+    </div>
   </main>
 
   <footer class="site-footer">Olivia Leamer</footer>
