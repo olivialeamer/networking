@@ -12,6 +12,10 @@ if (!store.storageAvailable()) $("storage-warning").classList.remove("hidden");
 
 function renderForm(prefs) {
   renderPrefsFields($("prefs-fields"), prefs, { includeStore: true });
+  renderDislikeSummary();
+}
+
+function renderDislikeSummary() {
   const dislikes = store.getDislikes();
   $("dislike-summary").innerHTML = dislikes.length
     ? `${dislikes.map(esc).join(", ")} · <a href="/profile.html">edit</a>`
@@ -143,10 +147,18 @@ function itemRow(i) {
             <input type="number" inputmode="decimal" min="0" max="999" step="0.01" data-field="price" value="${(Number(i.price) || 0).toFixed(2)}" aria-label="Price for ${esc(i.name)}">
           </label>
           ${i.price !== i.estPrice ? "" : `<span class="est-tag small">est.</span>`}
+          <button type="button" class="dislike-btn" data-action="dislike" title="Remove it and save it to Foods I don't want, so future lists skip it">Don't suggest again</button>
         </div>
       </div>
       <button type="button" class="remove-btn" data-action="remove" aria-label="Remove ${esc(i.name)}">✕</button>
     </li>`;
+}
+
+// "Bananas (bunch)" -> "Bananas"; "Rice, brown, 2 lb" -> "Rice". Keeps the saved
+// dislike short so it also matches the same food in future lists.
+function dislikeName(name) {
+  const short = String(name || "").replace(/\([^)]*\)/g, " ").split(/[,–—]| - /)[0].replace(/\s+/g, " ").trim();
+  return short || String(name || "").trim();
 }
 
 function setFormCollapsed(collapsed) {
@@ -347,6 +359,24 @@ function wireList() {
   });
 
   shelves.addEventListener("click", (e) => {
+    const dis = e.target.closest('[data-action="dislike"]');
+    if (dis) {
+      // Save to Foods I don't want (My Profile), then take it off this list.
+      const list = store.getCurrent();
+      const id = dis.closest(".item").dataset.id;
+      const item = list.items.find((i) => i.id === id);
+      if (!item) return;
+      const food = dislikeName(item.name);
+      const added = store.addDislike(food);
+      list.items = list.items.filter((i) => i.id !== id);
+      store.setCurrent(list);
+      renderList();
+      renderDislikeSummary();
+      flash(added
+        ? `Removed ${item.name}. "${food}" is saved to Foods I don't want, so future lists will skip it.`
+        : `Removed ${item.name}. "${food}" was already in Foods I don't want.`);
+      return;
+    }
     const btn = e.target.closest('[data-action="remove"]');
     if (!btn) return;
     const list = store.getCurrent();

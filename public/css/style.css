@@ -534,6 +534,18 @@ body.freezer-page .card { background-color: #f9fcfb; }
   border-radius: 4px;
 }
 .remove-btn:hover { background: #f6d9d4; color: var(--watermelon-dark); }
+.dislike-btn { /* saves the food to Foods I don't want */
+  min-height: 32px;
+  padding: 0.15rem 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--plum-ink);
+  background: #fdf6ea;
+  border: 1.5px dashed var(--plum-ink);
+  border-radius: 6px;
+  box-shadow: none;
+}
+.dislike-btn:hover { background: #fde4f6; color: var(--maroon); border-style: solid; }
 
 /* ---- Budget progress: a hand-drawn bar ---- */
 .progress {
