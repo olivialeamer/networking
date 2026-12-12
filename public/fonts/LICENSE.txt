@@ -1,4 +1,4 @@
 Fonts in this folder, obtained from the Fontsource project:
-- Rozha One, (c) 2014 Indian Type Foundry. SIL Open Font License 1.1 (https://openfontlicense.org)
+- Chango, (c) 2011 Fontstage (www.fontstage.com). SIL Open Font License 1.1 (https://openfontlicense.org)
+- Mynerve, (c) 2022 The Mynerve Project Authors. SIL Open Font License 1.1 (https://openfontlicense.org)
 - Nunito, (c) 2014 The Nunito Project Authors. SIL Open Font License 1.1 (https://openfontlicense.org)
-- Yellowtail, by Astigmatic. Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0)

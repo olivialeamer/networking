@@ -3,139 +3,125 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Budget-First Grocery Planner</title>
+  <title>Stocked: budget-first grocery planner</title>
   <meta name="description" content="A budget-first grocery list planner for college students. BMIS 235 final project.">
-  <meta name="theme-color" content="#fbf3e2">
-  <link rel="preload" href="/fonts/rozha-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#9ec1d7">
+  <link rel="preload" href="/fonts/chango-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/mynerve-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/style.css">
 </head>
-<body>
+<body class="home">
+  <svg class="fx" aria-hidden="true" focusable="false"><filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
   <header class="site-header">
     <div class="inner">
-      <a class="brand" href="/">grocery planner</a>
+      <a class="brand" href="/" aria-label="Stocked, home">Stocked</a>
       <nav class="site-nav" aria-label="Main">
         <a href="/" aria-current="page">Home</a>
         <a href="/planner.html">Planner</a>
-        <a href="/profile.html">My Profile</a>
+        <a href="/profile.html">Profile</a>
       </nav>
     </div>
   </header>
 
   <main>
-    <div class="home-title">
-      <div class="cafe-sign">
-        <span class="stars" aria-hidden="true">★ ★ ★ ★ ★</span>
-        <h1>budget-first<br>grocery planner</h1>
-        <span class="script">from my kitchen</span>
-        <span class="kicker">BMIS 235 · Final Project</span>
-      </div>
-    </div>
-
-    <!-- 1. THE PROBLEM: three lines, written by Olivia, word for word. -->
-    <section class="card lined tape" id="problem" aria-labelledby="problem-heading">
-      <h2 id="problem-heading">The problem</h2>
-      <dl class="three-lines">
-        <dt>The problem:</dt>
-        <dd class="placeholder">[WRITE THIS MYSELF] What's slow, broken or missing, and for whom?</dd>
-        <dt>How I found it:</dt>
-        <dd class="placeholder">[WRITE THIS MYSELF] What I noticed, and how I know it's real.</dd>
-        <dt>What "fixed" looks like:</dt>
-        <dd class="placeholder">[WRITE THIS MYSELF] How I'd know my solution worked.</dd>
-      </dl>
-    </section>
-
-    <!-- 2. THE SOLUTION: the kitchen. Fridge = planner, freezer = My Profile. -->
-    <section id="solution" aria-labelledby="solution-heading">
-      <div class="section-heading">
-        <h2 id="solution-heading">My solution</h2>
-      </div>
-      <div class="card">
-        <p class="placeholder" style="margin:0">[WRITE THIS MYSELF] What I built and why it should fix the problem.</p>
-      </div>
-
-      <div class="kitchen-scene">
-        <!-- shelf of mugs, jars and a plant -->
-        <div class="shelf" aria-hidden="true">
-          <svg width="40" height="58" viewBox="0 0 40 58"><path d="M20 30 C8 22 4 8 10 2 C16 10 18 18 20 30Z" fill="#4f8a5b"/><path d="M20 30 C30 18 36 10 34 2 C26 8 22 16 20 30Z" fill="#6ea56f"/><path d="M20 32 C14 26 6 24 2 26 C8 32 14 34 20 32Z" fill="#3f7a4c"/><path d="M8 32 h24 l-3 24 h-18z" fill="#e2553d"/><rect x="6" y="30" width="28" height="6" rx="2" fill="#c94430"/></svg>
-          <svg width="30" height="34" viewBox="0 0 30 34"><rect x="2" y="4" width="20" height="28" rx="5" fill="#f4c2c2"/><path d="M22 11 h3 a4 4 0 0 1 0 12 h-3" fill="none" stroke="#f4c2c2" stroke-width="3"/><circle cx="12" cy="18" r="4" fill="#fff" opacity="0.7"/></svg>
-          <svg width="30" height="40" viewBox="0 0 30 40"><rect x="3" y="2" width="20" height="36" rx="5" fill="#f6c945"/><path d="M23 12 h3 a4 4 0 0 1 0 12 h-3" fill="none" stroke="#f6c945" stroke-width="3"/><path d="M3 16 h20 M3 22 h20" stroke="#fff" stroke-width="2" opacity="0.7"/></svg>
-          <svg width="34" height="50" viewBox="0 0 34 50"><rect x="4" y="2" width="26" height="8" rx="2" fill="#b83e4b"/><path d="M4 6 h26" stroke="#fff" stroke-dasharray="3 3" stroke-width="2"/><rect x="2" y="10" width="30" height="38" rx="6" fill="#fdf6e6" stroke="#d9c7a5" stroke-width="2"/><circle cx="11" cy="30" r="4" fill="#e2553d"/><circle cx="20" cy="36" r="4" fill="#e2553d"/><circle cx="22" cy="24" r="4" fill="#e2553d"/></svg>
-          <svg width="30" height="36" viewBox="0 0 30 36"><rect x="2" y="3" width="21" height="31" rx="5" fill="#93a29d"/><path d="M23 12 h3 a4 4 0 0 1 0 12 h-3" fill="none" stroke="#93a29d" stroke-width="3"/><circle cx="9" cy="12" r="2" fill="#fff"/><circle cx="16" cy="20" r="2" fill="#fff"/><circle cx="9" cy="27" r="2" fill="#fff"/></svg>
-          <svg width="30" height="30" viewBox="0 0 30 30"><rect x="2" y="2" width="20" height="26" rx="5" fill="#2f6e5a"/><path d="M22 9 h3 a4 4 0 0 1 0 12 h-3" fill="none" stroke="#2f6e5a" stroke-width="3"/><path d="M2 12 h20" stroke="#f7dcad" stroke-width="3"/></svg>
+    <!-- THE PRESENTATION SLIDE: index card with the problem (Olivia's own words), takeaways note, the fridge -->
+    <section class="hero" id="kitchen" aria-labelledby="name-heading">
+      <div class="stage">
+        <div class="card-stack">
+          <!-- 1. THE PROBLEM: three lines, written by Olivia, word for word. -->
+          <section class="index-card" id="problem" aria-labelledby="name-heading">
+            <div class="card-top">
+              <h1 id="name-heading">Olivia Leamer</h1>
+              <span class="course">BMIS235</span>
+              <img class="card-label" src="/img/card-label.svg" alt="" width="104" height="46">
+            </div>
+            <h2 class="visually-hidden">The problem</h2>
+            <dl class="three-lines">
+              <dt>The problem</dt>
+              <dd class="placeholder">[WRITE THIS MYSELF] What's slow, broken or missing, and for whom?</dd>
+              <dt>How I found it</dt>
+              <dd class="placeholder">[WRITE THIS MYSELF] What I noticed, and how I know it's real.</dd>
+              <dt>What “fixed” looks like</dt>
+              <dd class="placeholder">[WRITE THIS MYSELF] How I'd know my solution worked.</dd>
+            </dl>
+          </section>
+          <a class="sticky-note" href="/takeaways.html">
+            <span>Takeaways</span>
+            <img src="/img/arrow.svg" alt="" width="100" height="36">
+          </a>
         </div>
 
-        <div class="fridge">
-          <!-- FREEZER = My Profile -->
-          <div class="compartment freezer">
-            <div class="inside frosty" aria-hidden="true">
-              <span class="rack" style="top:55%"></span>
+        <!-- 2. THE SOLUTION: the fridge. Main door opens the planner, freezer opens Profile. -->
+        <div class="fridge-corner">
+          <div class="fridge">
+            <div class="compartment freezer">
+              <div class="inside frosty" aria-hidden="true">
+                <div class="frow"><img src="/img/freezer-stuff.svg" alt=""></div>
+              </div>
+              <a class="door" href="/profile.html" data-door="freezer" aria-label="My Profile (opens the freezer)">
+                <span class="handle" aria-hidden="true"></span>
+                <span class="handle-h" aria-hidden="true"></span>
+                <span class="shine" aria-hidden="true"></span>
+                <span class="tag-profile">My Profile</span>
+                <img class="stk tulip" src="/img/st-tulip.svg" alt="">
+                <img class="stk cookie" src="/img/st-cookie.svg" alt="">
+              </a>
             </div>
-            <a class="door" href="/profile.html" data-door aria-label="Open the freezer: My Profile">
-              <span class="handle" aria-hidden="true"></span>
-              <span class="door-label label-tag" aria-hidden="true">
-                <span class="script">my profile</span>
-                <span class="tiny">in the freezer</span>
-              </span>
-              <!-- star magnet -->
-              <svg class="magnet" style="left:16px;top:16px" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3 6.4 7 .8-5.2 4.8 1.4 6.9L12 17.2 5.8 20.7l1.4-6.9L2 9l7-.8z" fill="#f6c945" stroke="#d9a21b" stroke-width="1"/></svg>
-              <!-- polaroid -->
-              <span class="polaroid" style="right:34px;top:14px;transform:rotate(6deg)" aria-hidden="true"><span style="background:linear-gradient(160deg,#f7dcad,#e2553d 70%,#b83e4b)"></span></span>
-            </a>
-          </div>
-
-          <!-- MAIN FRIDGE = Planner -->
-          <div class="compartment main">
-            <div class="inside" aria-hidden="true">
-              <span class="rack" style="top:33%"></span>
-              <span class="rack" style="top:66%"></span>
+            <div class="compartment main">
+              <div class="inside" aria-hidden="true">
+                <div class="frow"><img src="/img/fridge-row1.svg" alt=""></div>
+                <div class="frow"><img src="/img/fridge-row2.svg" alt=""></div>
+                <div class="frow"><img src="/img/fridge-row3.svg" alt=""></div>
+              </div>
+              <a class="door" href="/planner.html" data-door="fridge" aria-label="The Solution: open the fridge to make a grocery list">
+                <span class="handle" aria-hidden="true"></span>
+                <span class="shine" aria-hidden="true"></span>
+                <span class="note-solution"><span>The Solution</span></span>
+                <img class="stk gingham" src="/img/tape-gingham.svg" alt="">
+                <img class="stk seahorse" src="/img/st-seahorse.svg" alt="">
+                <img class="stk star" src="/img/st-star.svg" alt="">
+                <img class="stk photos" src="/img/st-photos.svg" alt="">
+                <img class="stk postcard" src="/img/st-postcard.svg" alt="">
+                <img class="stk wave" src="/img/st-wave.svg" alt="">
+              </a>
             </div>
-            <a class="door" href="/planner.html" data-door aria-label="Open the fridge: start a grocery list">
-              <span class="handle" aria-hidden="true"></span>
-              <span class="door-label label-sign" aria-hidden="true">
-                <span class="tiny">★ open me ★</span>
-                <span class="big">grocery list</span>
-                <span class="tiny">the planner</span>
-              </span>
-              <!-- strawberry magnet -->
-              <svg class="magnet" style="left:18px;top:22px" width="34" height="38" viewBox="0 0 34 38" aria-hidden="true"><path d="M17 10 C6 8 2 16 4 22 C7 31 14 36 17 36 C20 36 27 31 30 22 C32 16 28 8 17 10Z" fill="#e2553d"/><path d="M17 11 L9 5 L14 9 L13 2 L17 8 L21 2 L20 9 L25 5 Z" fill="#4f8a5b"/><g fill="#fde7a8"><circle cx="11" cy="18" r="1.2"/><circle cx="17" cy="16" r="1.2"/><circle cx="23" cy="18" r="1.2"/><circle cx="13" cy="25" r="1.2"/><circle cx="21" cy="25" r="1.2"/><circle cx="17" cy="31" r="1.2"/></g></svg>
-              <!-- lemon slice -->
-              <svg class="magnet" style="left:20px;bottom:26px" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#f6c945"/><circle cx="20" cy="20" r="14.5" fill="#fff6c9"/><g stroke="#f6c945" stroke-width="2"><path d="M20 6v28M6 20h28M10 10l20 20M30 10L10 30"/></g><circle cx="20" cy="20" r="2.5" fill="#fff6c9"/></svg>
-              <!-- heart -->
-              <svg class="magnet" style="right:40px;bottom:58px" width="26" height="24" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21 C4 15 1 11 1 7 a5.5 5.5 0 0 1 11-1 a5.5 5.5 0 0 1 11 1 c0 4-3 8-11 14z" fill="#f4c2c2" stroke="#e39a9a"/></svg>
-              <!-- daisy -->
-              <svg class="magnet" style="right:44px;top:20px" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><g fill="#fff" stroke="#e9dccb"><ellipse cx="16" cy="6" rx="4" ry="6"/><ellipse cx="16" cy="26" rx="4" ry="6"/><ellipse cx="6" cy="16" rx="6" ry="4"/><ellipse cx="26" cy="16" rx="6" ry="4"/></g><circle cx="16" cy="16" r="5" fill="#f6c945"/></svg>
-              <!-- tiny handwritten list -->
-              <span class="mini-list" style="left:20px;top:74px;transform:rotate(-5deg)" aria-hidden="true">eggs<br>rice<br>apples</span>
-              <!-- polaroid -->
-              <span class="polaroid" style="left:64px;bottom:16px;transform:rotate(-7deg)" aria-hidden="true"><span style="background:linear-gradient(160deg,#93a29d,#2f6e5a)"></span></span>
-            </a>
           </div>
         </div>
-        <div class="floor" aria-hidden="true"></div>
       </div>
-      <p class="door-hint muted small">Tap the <strong>fridge</strong> to make a grocery list, or the <strong>freezer</strong> for My Profile.</p>
+      <div class="floor" aria-hidden="true"></div>
     </section>
 
+    <div class="below">
     <!-- 3. DID IT WORK? -->
-    <section id="did-it-work" aria-labelledby="work-heading" style="margin-top:2rem">
+    <section id="did-it-work" aria-labelledby="work-heading">
       <div class="section-heading">
         <h2 id="work-heading">Did it work?</h2>
       </div>
       <div class="recipe-cards">
-        <div class="recipe-card">
-          <h3>How I tested it: how it was used, and by whom</h3>
-          <p class="placeholder" style="margin:0">[WRITE THIS MYSELF]</p>
+        <div class="recipe-wrap">
+          <div class="card recipe-card">
+            <h3>How I tested it: how it was used, and by whom</h3>
+            <p class="placeholder" style="margin:0">[WRITE THIS MYSELF]</p>
+          </div>
+          <span class="mag mag-strawberry" aria-hidden="true"></span>
         </div>
-        <div class="recipe-card">
-          <h3>Did it fix the problem? How I know</h3>
-          <p class="placeholder" style="margin:0">[WRITE THIS MYSELF]</p>
+        <div class="recipe-wrap">
+          <div class="card recipe-card">
+            <h3>Did it fix the problem? How I know</h3>
+            <p class="placeholder" style="margin:0">[WRITE THIS MYSELF]</p>
+          </div>
+          <span class="mag mag-pear" aria-hidden="true"></span>
         </div>
-        <div class="recipe-card">
-          <h3>What I changed after testing</h3>
-          <p class="placeholder" style="margin:0">[WRITE THIS MYSELF]</p>
+        <div class="recipe-wrap">
+          <div class="card recipe-card">
+            <h3>What I changed after testing</h3>
+            <p class="placeholder" style="margin:0">[WRITE THIS MYSELF]</p>
+          </div>
+          <span class="mag mag-cherry" aria-hidden="true"></span>
         </div>
       </div>
     </section>
+    </div>
   </main>
 
   <footer class="site-footer">Olivia Leamer</footer>

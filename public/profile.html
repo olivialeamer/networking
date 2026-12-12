@@ -3,19 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Profile · Budget-First Grocery Planner</title>
-  <meta name="theme-color" content="#fbf3e2">
-  <link rel="preload" href="/fonts/rozha-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <title>My Profile · Stocked: budget-first grocery planner</title>
+  <meta name="theme-color" content="#9ec1d7">
+  <link rel="preload" href="/fonts/chango-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/mynerve-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/style.css">
+  <script>try{var z=sessionStorage.getItem("zoom");if(z){sessionStorage.removeItem("zoom");document.documentElement.classList.add("arrive",z==="freezer"?"from-freezer":"from-fridge");}}catch(e){}</script>
 </head>
 <body class="freezer-page">
+  <svg class="fx" aria-hidden="true" focusable="false"><filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
   <header class="site-header">
     <div class="inner">
-      <a class="brand" href="/">grocery planner</a>
+      <a class="brand" href="/" aria-label="Stocked, home">Stocked</a>
       <nav class="site-nav" aria-label="Main">
         <a href="/">Home</a>
         <a href="/planner.html">Planner</a>
-        <a href="/profile.html" aria-current="page">My Profile</a>
+        <a href="/profile.html" aria-current="page">Profile</a>
       </nav>
     </div>
   </header>
@@ -25,13 +28,14 @@
       <span class="script">in the freezer</span>
       <h1 id="greeting">My Profile</h1>
       <p class="muted small" style="margin:0.3rem 0 0">Saved only in this browser on this device. No account needed.</p>
+      <span class="mag mag-popsicle" style="right:16px;top:-18px;transform:rotate(14deg)" aria-hidden="true"></span>
     </div>
     <div id="storage-warning" class="error hidden">
       This browser isn't letting the site save data (this often happens in private browsing).
       You can still use the planner, but nothing will be remembered after you close the page.
     </div>
 
-    <section class="card" aria-labelledby="defaults-heading">
+    <section class="card tape" aria-labelledby="defaults-heading">
       <h2 id="defaults-heading">About me and my defaults</h2>
       <p class="muted small">These fill in the planner automatically each week. Change them any time.</p>
       <form id="profile-form" novalidate>
@@ -46,7 +50,8 @@
       </form>
     </section>
 
-    <section class="card" aria-labelledby="dislikes-heading">
+    <section class="card lined" aria-labelledby="dislikes-heading">
+      <span class="mag mag-tomato" style="right:12px;top:-14px" aria-hidden="true"></span>
       <h2 id="dislikes-heading">Foods I don't want</h2>
       <p class="muted small">The planner will never suggest these.</p>
       <form id="dislike-form" class="inline-form">
@@ -57,11 +62,12 @@
     </section>
 
     <section class="card" aria-labelledby="lists-heading">
+      <span class="mag mag-heart" style="right:14px;top:-12px" aria-hidden="true"></span>
       <h2 id="lists-heading">My saved grocery lists</h2>
       <div id="saved-lists"><p class="muted">No saved lists yet.</p></div>
     </section>
 
-    <section class="card" aria-labelledby="receipts-heading">
+    <section class="card lined" aria-labelledby="receipts-heading">
       <h2 id="receipts-heading">My receipt checks</h2>
       <p class="muted small">Each time you enter a receipt total on the planner, the result is saved here.</p>
       <div id="receipt-history"><p class="muted">No receipt checks yet.</p></div>
