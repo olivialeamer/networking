@@ -173,6 +173,7 @@ export function renderList() {
   bar.classList.remove("hidden");
   section.innerHTML = `
     <div class="card tape" id="list-card">
+      <span class="mag mag-cherry" style="right:12px;top:-14px" aria-hidden="true"></span>
       <span class="script" style="font-size:1.5rem">your list</span>
       <h2 style="margin-top:0">${esc(list.name)}</h2>
       ${list.id ? `<p class="muted small" style="margin-top:-0.4rem">Saved in My Profile. Use "Save changes" after editing.</p>` : ""}
@@ -203,7 +204,8 @@ export function renderList() {
 
     ${
       list.mealPlan && list.mealPlan.length
-        ? `<div class="card recipe-card" style="border-top-color:var(--butter)">
+        ? `<div class="card recipe-card">
+        <span class="mag mag-pear" style="right:14px;top:-16px;transform:rotate(10deg)" aria-hidden="true"></span>
         <h3 style="margin-top:0">Meal ideas</h3>
         <ul class="meal-list">
           ${list.mealPlan
