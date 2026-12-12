@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 38 50" width="38" height="50">
-<defs><filter id="g" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
-<feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="16" result="w"/>
-<feDisplacementMap in="SourceGraphic" in2="w" scale="2.2" xChannelSelector="R" yChannelSelector="G"/>
-</filter></defs>
-<g filter="url(#g)"><path d="M26 14 C36 14 36 32 26 32" fill="none" stroke="#edc369" stroke-width="4.4"/><path d="M26 14 C36 14 36 32 26 32" fill="none" stroke="#fbf3e2" stroke-width="2.6"/><path d="M8 6 L26 6 Q24 12 27 20 Q31 34 25 46 L9 46 Q3 34 7 20 Q10 12 8 6 Z" fill="#fbf3e2" stroke="#edc369" stroke-width="1.3" stroke-linejoin="round"/><path d="M10.5 8.5 Q9.5 28 10.5 44.5" fill="none" stroke="#c8414e" stroke-width="2.4" stroke-linecap="round"/><path d="M15 8.5 Q14 28 15 44.5" fill="none" stroke="#c8414e" stroke-width="2.4" stroke-linecap="round"/><path d="M19.5 8.5 Q18.5 28 19.5 44.5" fill="none" stroke="#c8414e" stroke-width="2.4" stroke-linecap="round"/><path d="M24 8.5 Q23 28 24 44.5" fill="none" stroke="#c8414e" stroke-width="2.4" stroke-linecap="round"/><path d="M9 12 Q7 24 9 36" fill="none" stroke="#fff" stroke-opacity="0.6" stroke-width="1.8" stroke-linecap="round"/></g>
-</svg>
